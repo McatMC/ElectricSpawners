@@ -91,7 +91,7 @@ public class ElectricSpawner extends SimpleSlimefunItem<BlockTicker> implements 
 
             @Override
             public boolean canOpen(Block b, Player p) {
-                return BlockStorage.getLocationInfo(b.getLocation(), "owner").equals(p.getUniqueId().toString()) || p.hasPermission("slimefun.cargo.bypass");
+                return p.getUniqueId().toString().equals(BlockStorage.getLocationInfo(b.getLocation(), "owner")) || p.hasPermission("slimefun.cargo.bypass");
             }
 
             @Override
@@ -125,7 +125,8 @@ public class ElectricSpawner extends SimpleSlimefunItem<BlockTicker> implements 
             return;
         }
 
-        if (BlockStorage.getLocationInfo(b.getLocation(), "enabled").equals("false")) {
+        // Missing data (block not placed by a player) is treated as disabled instead of throwing.
+        if (!"true".equals(BlockStorage.getLocationInfo(b.getLocation(), "enabled"))) {
             return;
         }
 
