@@ -32,7 +32,9 @@ import org.bukkit.inventory.ItemStack;
 public class ElectricSpawner extends SimpleSlimefunItem<BlockTicker> implements EnergyNetComponent {
 
     private static final int ENERGY_CONSUMPTION = 240;
-    private static int lifetime = 0;
+    // Per-type counter. Must not be static: every spawner type has its own BlockTicker and
+    // each of them increments the counter in uniqueTick() before any block is ticked.
+    private volatile int lifetime = 0;
 
     private final EntityType entity;
 
