@@ -32,6 +32,7 @@ import org.bukkit.inventory.ItemStack;
 public class ElectricSpawner extends SimpleSlimefunItem<BlockTicker> implements EnergyNetComponent {
 
     private static final int ENERGY_CONSUMPTION = 240;
+    public static final String SPAWNED_TAG = "electricspawners";
     // Per-type counter. Must not be static: every spawner type has its own BlockTicker and
     // each of them increments the counter in uniqueTick() before any block is ticked.
     private volatile int lifetime = 0;
@@ -146,7 +147,9 @@ public class ElectricSpawner extends SimpleSlimefunItem<BlockTicker> implements 
         }
 
         removeCharge(b.getLocation(), getEnergyConsumption());
-        b.getWorld().spawnEntity(new Location(b.getWorld(), b.getX() + 0.5D, b.getY() + 1.5D, b.getZ() + 0.5D), this.entity);
+        Entity spawned = b.getWorld().spawnEntity(new Location(b.getWorld(), b.getX() + 0.5D, b.getY() + 1.5D, b.getZ() + 0.5D), this.entity);
+        // Mark the entity so that entity limiters / stackers / cleanup tools can identify it.
+        spawned.addScoreboardTag(SPAWNED_TAG);
     }
 
     @Override
