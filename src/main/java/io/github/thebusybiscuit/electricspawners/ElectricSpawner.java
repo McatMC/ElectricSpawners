@@ -32,6 +32,7 @@ import org.bukkit.inventory.ItemStack;
 public class ElectricSpawner extends SimpleSlimefunItem<BlockTicker> implements EnergyNetComponent {
 
     private static final int ENERGY_CONSUMPTION = 240;
+    private static final int ENERGY_CAPACITY = 2048;
     public static final String SPAWNED_TAG = "electricspawners";
     // Per-type counter. Must not be static: every spawner type has its own BlockTicker and
     // each of them increments the counter in uniqueTick() before any block is ticked.
@@ -47,7 +48,7 @@ public class ElectricSpawner extends SimpleSlimefunItem<BlockTicker> implements 
             "&e电力刷怪笼 &7(" + EntityTypeHelper.getName(type) + ")",
             "",
             "&8\u21E8 &e\u26A1 &7最大实体数量: 6",
-            "&8\u21E8 &e\u26A1 &7512 J 可储存",
+            "&8\u21E8 &e\u26A1 &7" + ENERGY_CAPACITY + " J 可储存",
             "&8\u21E8 &e\u26A1 &7240 J 每个生物"
         ), RecipeType.ENHANCED_CRAFTING_TABLE, new ItemStack[] {
             null, SlimefunItems.PLUTONIUM, null,
@@ -176,7 +177,7 @@ public class ElectricSpawner extends SimpleSlimefunItem<BlockTicker> implements 
 
     @Override
     public int getCapacity() {
-        return 2048;
+        return ENERGY_CAPACITY;
     }
 
     @Override
